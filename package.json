@@ -4,20 +4,29 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "dev:android": "env-cmd -f .env.android next dev",
     "build": "next build",
+    "build:web": "env-cmd -f .env.web next build",
+    "build:android": "env-cmd -f .env.android next build && npx cap copy android",
     "start": "next start",
     "lint": "eslint"
   },
   "dependencies": {
+    "@capacitor/android": "^8.4.2",
+    "@capacitor/core": "^8.4.2",
+    "@capacitor/ios": "^8.4.2",
+    "firebase": "^12.16.0",
     "next": "16.2.12",
     "react": "19.2.4",
     "react-dom": "19.2.4"
   },
   "devDependencies": {
+    "@capacitor/cli": "^8.4.2",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "env-cmd": "^11.0.0",
     "eslint": "^9",
     "eslint-config-next": "16.2.12",
     "tailwindcss": "^4",
